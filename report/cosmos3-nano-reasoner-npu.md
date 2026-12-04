@@ -11,7 +11,7 @@ Upstream base: `sgl-project/sglang` `main` @ `7f43eb06f5edb498aa49fc939b10367ed2
 | --- | --- |
 | `python/sglang/srt/configs/model_config.py` | `multimodal_model_archs` += `Cosmos3ForConditionalGeneration` |
 | `python/sglang/test/ascend/test_ascend_utils.py` | += `COSMOS3_NANO_REASONER_WEIGHTS_PATH` |
-| `test/registered/npu/vlm_models/test_npu_cosmos3_nano_reasoner.py` | new NPU case: MMMU gate + text-only smoke |
+| `test/manual/ascend/vlm_models/test_npu_cosmos3_nano_reasoner.py` | new manual NPU case: MMMU gate + text-only smoke (not CI-registered; the checkpoint is not on the CI runners) |
 
 No model inference code changed: `Cosmos3ForConditionalGeneration` already inherits
 `Qwen3VLForConditionalGeneration`, whose CUDA-only branches are guarded by `device.type == "cuda"`,
@@ -90,7 +90,7 @@ bash scripts/run_npu_server.sh /path/to/Cosmos3-Nano
 python scripts/eval_reasoner.py --base-url http://127.0.0.1:8000 \
     --model-path /path/to/Cosmos3-Nano --tag npu-a3 --output results/npu_a3.json
 # 4) the upstream case itself
-python -m pytest test/registered/npu/vlm_models/test_npu_cosmos3_nano_reasoner.py -v
+python -m pytest test/manual/ascend/vlm_models/test_npu_cosmos3_nano_reasoner.py -v
 ```
 
 Scripts and raw logs: https://github.com/wisdom1710/sglang/tree/npu/cosmos3-assets
